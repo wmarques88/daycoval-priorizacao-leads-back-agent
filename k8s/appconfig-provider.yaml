@@ -1,0 +1,21 @@
+apiVersion: azconfig.io/v1
+kind: AzureAppConfigurationProvider
+metadata:
+  name: appconfig-backend
+  namespace: leads-prod
+spec:
+  connectionStringReference: appconfig-connection-string   # K8s Secret com azure_app_configuration_connection_string
+  target:
+    configMapName: leads-config-backend
+    configMapData:
+      type: default   # cada chave vira uma env var independente
+  configuration:
+    selectors:
+      - keyFilter: "shared/*"
+      - keyFilter: "backend/*"
+    trimKeyPrefixes:
+      - "shared/"
+      - "backend/"
+    refresh:
+      enabled: true
+      interval: 30s   # re-sincroniza sem redeploy

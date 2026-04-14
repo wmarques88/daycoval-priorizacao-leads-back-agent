@@ -1,0 +1,34 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: leads-config
+  namespace: leads-prod
+data:
+  # ── Ambiente ───────────────────────────────────────────────────────────────
+  ENVIRONMENT: "production"
+  AZURE_AUTH_METHOD: "managed_identity"
+
+  # ── Key Vault ──────────────────────────────────────────────────────────────
+  AZURE_KEYVAULT_URL: "https://kv-daycoval-app-prod02.vault.azure.net/"
+
+  # ── Azure OpenAI ───────────────────────────────────────────────────────────
+  AZURE_OPENAI_ENDPOINT: "https://openai-daycoval-leads1.openai.azure.com/"
+  AZURE_OPENAI_RESPONSES_DEPLOYMENT_NAME: "gpt-4.1"
+  AZURE_OPENAI_API_KEY: ""   # vazio: força uso de managed identity (sobrescreve o Secret)
+
+  # ── Cosmos DB ──────────────────────────────────────────────────────────────
+  COSMOS_DB_ENDPOINT: "https://cosmos-daycoval-leads1.documents.azure.com:443/"
+  COSMOS_DB_DATABASE: "leads_db"
+  COSMOS_DB_SESSIONS_CONTAINER: "sessions"
+  COSMOS_DB_MESSAGES_CONTAINER: "messages"
+
+  # ── Service Bus ────────────────────────────────────────────────────────────
+  AZURE_SERVICE_BUS_NAMESPACE: "sb-daycoval-leads1.servicebus.windows.net"
+  SERVICE_BUS_QUEUE_NAME: "ml-completed"
+
+  # ── Azure AI Search ────────────────────────────────────────────────────────
+  AZURE_SEARCH_ENDPOINT: "https://search-daycoval-leads1.search.windows.net"
+  AZURE_SEARCH_INDEX_NAME: "leads-index"
+
+  # ── CORS ───────────────────────────────────────────────────────────────────
+  CORS_ORIGINS: "https://leads.daycoval.com.br"

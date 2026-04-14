@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  # Nome "backend" é obrigatório — o nginx.conf do frontend faz proxy_pass para http://backend:8000/
+  name: backend
+  namespace: leads-prod
+  labels:
+    app: backend
+spec:
+  type: ClusterIP
+  selector:
+    app: backend
+  ports:
+    - name: http
+      protocol: TCP
+      port: 8000
+      targetPort: 8000

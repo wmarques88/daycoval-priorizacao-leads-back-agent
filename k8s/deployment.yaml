@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  namespace: leads-prod
+  labels:
+    app: backend
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 0        # não cria pod novo antes de matar o velho (evita pod limit)
+      maxUnavailable: 1  # mata 1 pod de cada vez
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+        azure.workload.identity/use: "true"   # habilita Workload Identity no pod
+    spec:
+      serviceAccountName: backend-workload-identity
+      containers:
+        - name: backend
+          image: acrdaymlleadsprod1.azurecr.io/daycoval-backend:IMAGE_TAG
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - secretRef:
+                name: backend-secrets   # API keys e segredos sensíveis
+            - configMapRef:
+                name: leads-config-backend   # gerado pelo AzureAppConfigurationProvider
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              cpu: 500m
+              memory: 1Gi
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 20
+            periodSeconds: 15
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 60
+            periodSeconds: 30

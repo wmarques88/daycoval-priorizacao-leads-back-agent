@@ -1,0 +1,16 @@
+# API
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+python-multipart>=0.0.9
+
+# Auth
+python-jose[cryptography]>=3.3.0
+
+# Agent (shared)
+agent-framework==1.0.0rc6
+azure-identity>=1.19.0
+azure-keyvault-secrets>=4.8.0
+azure-cosmos>=4.7.0
+pandas>=2.2.0
+pydantic>=2.7.0
+python-dotenv>=1.0.0

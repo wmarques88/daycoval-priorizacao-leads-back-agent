@@ -1,0 +1,18 @@
+# Microsoft Agent Framework (preview)
+agent-framework --pre
+
+# Azure Identity
+azure-identity>=1.19.0
+azure-keyvault-secrets>=4.8.0
+
+# Cosmos DB
+azure-cosmos>=4.7.0
+
+# Data
+pandas>=2.2.0
+
+# Tool schema validation
+pydantic>=2.7.0
+
+# Environment variables
+python-dotenv>=1.0.0

@@ -1,0 +1,25 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: backend-policy
+  namespace: leads-prod
+  labels:
+    app.kubernetes.io/managed-by: github-actions
+spec:
+  podSelector:
+    matchLabels:
+      app: backend
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    # Aceita conexões apenas do frontend
+    - from:
+        - podSelector:
+            matchLabels:
+              app: frontend
+      ports:
+        - port: 8000
+  egress:
+    # Egress irrestrito — backend precisa alcançar CosmosDB, AI Search, OpenAI, etc.
+    - {}

@@ -1,0 +1,3 @@
+# Sessões são dados de runtime — não commitar
+*.json
+!_index.json
